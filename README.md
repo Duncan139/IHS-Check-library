@@ -13,6 +13,10 @@ An iPad can only install an offline web app from an **https web address**. Openi
 2. On the iPad, open the address in **Safari**, tap Share, then **Add to Home Screen**.
 3. Open it once from the home screen while online. After that it works with no signal.
 
+## Sign-in
+The installed app asks for an IHS access code once per iPad (kept for 180 days, works offline after that). Only a salted hash of the code is in `index.html`. Ask Claude to change the code, or replace SALT/HASH in the sign-in script.
+This stops casual use only. The repository is public, so the app code and check content can be read on GitHub without the code. No check data is ever on GitHub.
+
 ## Where the data goes
 - Everything is stored on that iPad only (Safari storage for the home-screen app). Nothing is sent anywhere.
 - Every check ends with a PDF (Create PDF on the review screen). FOOP PDFs are confidential observation forms handled under Part L Section 6, not uploaded as training records.
