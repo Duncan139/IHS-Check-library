@@ -27,6 +27,6 @@ This stops casual use only. The repository is public, so the app code and check 
 ## Adding a new check
 Checks are data in the `CHECKS` list near the top of the script in `index.html`. Each check has sections; each section is `fields`, `worksheet` (repeatable rows such as threats/errors) or `ratings` (marker grid). Copy an existing check and edit it. After any change, bump `VERSION` in `sw.js` so installed iPads pick up the update.
 
-## Line check and OPC
-Built from IHS-ITC-014 Offshore Line Check and IHS-ITC-016 Operator Proficiency Check (Iss 01 Rev 00, 01 MAY 2023): same header fields, elements, required grade 3 and the 1 to 5 grading system, with each element's standard viewable in the app. Candidate and check pilot sign on the iPad. At the end, "Create PDF" makes an A4 PDF of the completed form (grades, comments, signatures), named like `LC_AW139_Name_2026-12-02.pdf`, to save to Files and upload to Centrik.
+## Line check, OPC and general emergency check
+Built from IHS-ITC-014 Offshore Line Check, IHS-ITC-016 Operator Proficiency Check and IHS-ITC-003 General Emergency Check (Iss 01 Rev 00, 01 MAY 2023): same header fields, elements, required grade 3 and the 1 to 5 grading system, with each element's standard viewable in the app. Candidate and check pilot sign on the iPad. At the end, "Create PDF" makes an A4 PDF of the completed form (grades, comments, signatures), named like `LC_AW139_Name_2026-12-02.pdf`, to save to Files and upload to Centrik.
 These checks record the candidate's name and ARN as the paper form does. Only FOOP is de-identified.

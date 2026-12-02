@@ -448,8 +448,41 @@ const CHECKS=[
  sections:[CHECK_DETAILS('Pre-flight quiz on type specific, IFR and low-level operations'),
  {id:'ops',title:'Normal and abnormal operations',short:'Normal / abnormal',kind:'fields',grading:1,items:[
   ['Conduct pre-flight planning','plan'],['Control of aircraft on the ground'],['Conduct normal checklist procedures','chk'],['Conduct normal take-off, circuit, and landing'],['Conduct runway take-off: engine failure before TDP'],['Conduct runway take-off: engine failure after TDP'],['Conduct engine fire in flight drill'],['Conduct auto pilot malfunction drill'],['Conduct confined area approach'],['Conduct slope landing'],['Conduct instrument flight'],['Recognise and conduct unusual attitude recoveries'],['Conduct an instrument approach with holding'],['Maintain effective lookout','n11'],['Maintain situational awareness','n12'],['Decision making techniques and task management'],['Maintain effective communications','n15'],['Recognise and manage threats and errors'],['Conduct low-level operations'],['Conduct an engine failure at low-level']].map(([l,s],i)=>G('o'+(i+1),String(i+1),l,s))},
- ...NTS,SIGNOFF]}
+ ...NTS,SIGNOFF]},
 
+{id:'gec',title:'General emergency check',version:'IHS-ITC-003 Iss 01 Rev 00, 01 MAY 2023',status:'ready',graded:1,tab:'#8a6a2c',
+ summary:'Annual general emergency check: 13 theoretical knowledge and 6 practical demonstration elements graded 1 to 5 against a required grade of 3. Assessed against the Part 133 and 138 MOS.',
+ ref:'IHS-ITC-003 · valid 1 year, ±90 days',
+ upload:'When complete, create the PDF and upload it to Centrik, with the Proficiency Check Record entry (GEC <type>).',pdfCode:'GEC',
+ sections:[
+ {id:'cd',title:'Check details',kind:'fields',hint:'Day, Night, Inst., LHS and RHS are N/A for this check.',items:[
+  {id:'name',type:'text',label:'Candidate name',req:1,cap:'words'},{id:'arn',type:'text',label:'Candidate ARN',req:1},
+  {id:'date',type:'date',label:'Date',req:1},
+  {id:'type',type:'choice',label:'Type',options:['AW139','H175'],req:1},
+  {id:'rego',type:'text',label:'Rego / Sim id',req:1},{id:'loc',type:'text',label:'Location',req:1,cap:'words'},
+  {id:'cp',type:'text',label:'Check pilot / TACO',req:1,cap:'words'},{id:'cparn',type:'text',label:'Check pilot / TACO ARN',req:1}]},
+ {id:'tk',title:'Theoretical knowledge verification',short:'Theory',kind:'fields',grading:1,items:[
+  'Describe the fire extinguisher inspection requirements. Describe the fire types for which various types of fire extinguishers are used and the precautions regarding fire extinguisher use and toxicity.',
+  'Describe the survival equipment carried and their operation. Operate the satellite tracking system in emergency mode.',
+  'Describe the emergency lighting systems available in the aircraft.',
+  'Describe the operation of the crew life jackets. Describe the use of the survival aids available in the crew life jackets. Describe the actions in the event of an inadvertent activation in flight.',
+  'Describe the operation of the passenger life jackets. Describe the use of the survival aids available in the passenger life jackets.',
+  'Describe the operation of the emergency flotation system. Describe the actions in the event of an inadvertent float deployment.',
+  'Describe the actions in the event of an inadvertent life raft activation in flight.',
+  'Describe the location and use of first aid kits located in the aircraft.',
+  'Describe the pre-flight inspection and donning of the immersion suit. Describe the operational requirement for the use of immersion suits.',
+  'Demonstrate a passenger safety brief. Describe methods for handling deranged passengers.',
+  'Describe pilot actions in the event of a hijack scenario.',
+  'Describe the methods of survival used on land and water.',
+  'Describe the emergency evacuation procedures on land and water. Describe the methods of underwater escape from the aircraft.'].map((l,i)=>G('t'+(i+1),String(i+1),l))},
+ {id:'pd',title:'Practical demonstration',short:'Practical',kind:'fields',grading:1,items:[
+  'Show the location and describe the types of fire extinguishers fitted. Demonstrate the use of a fire extinguisher using touch drills.',
+  'Witness a presentation on the use of survival equipment. Demonstrate the use of survival equipment using touch drills.',
+  'Witness a presentation on the use of emergency exits. Demonstrate the use of normal exits. Describe the use of emergency exits using touch drills.',
+  'Witness a presentation on the operational use of life jackets. Conduct a pre-flight inspection of the life jacket. Describe the normal and alternate means of inflation. Describe the use of life jacket survival aids and equipment.',
+  'Witness a presentation on the deployment and boarding of life rafts. Describe life raft deployment using the normal and alternate means. Describe pilot assigned duties in the life raft. Describe life raft survival aids and equipment use.',
+  'Describe the survival methods used on the water.'].map((l,i)=>G('p'+(i+1),String(i+1),l))},
+ {...SIGNOFF,items:SIGNOFF.items.map(i=>i.id==='cpc'?{...i,label:'Check pilot / TACO comments'}:i.id==='sig_cp'?{...i,label:'Check pilot / TACO signature'}:i.id==='sig_cp_d'?{...i,label:'Check pilot / TACO signature date'}:i)}]}
 ];
 
 /* ================= STORAGE (this device only) ================= */
